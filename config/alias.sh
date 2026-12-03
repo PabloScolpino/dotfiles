@@ -27,11 +27,21 @@ alias trw='tmate -S /tmp/tmate.sock display -p "#{tmate_ssh}"'
 alias tro='tmate -S /tmp/tmate.sock display -p "#{tmate_ssh_ro}"'
 
 alias rerun='rerun --no-notify'
-alias dc='docker compose'
-alias dcb='docker compose build'
-alias dce='docker compose exec'
-alias dcr='docker compose run --rm'
-alias dcu='docker compose up --build'
+# Prefer the Compose plugin and fall back to the standalone docker-compose
+# binary. Decided on each call, so PATH order at shell startup doesn't matter.
+unalias dc dcb dce dcr dcu 2>/dev/null
+__dotfiles_compose() {
+  if docker compose version >/dev/null 2>&1; then
+    docker compose "$@"
+  else
+    docker-compose "$@"
+  fi
+}
+dc()  { __dotfiles_compose "$@"; }
+dcb() { __dotfiles_compose build "$@"; }
+dce() { __dotfiles_compose exec "$@"; }
+dcr() { __dotfiles_compose run --rm "$@"; }
+dcu() { __dotfiles_compose up --build "$@"; }
 
 alias docker_clean_logs='sudo find /var/lib/docker/containers -name "*.log"  -exec truncate -s 0 {} \;'
 
