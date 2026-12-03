@@ -1,11 +1,11 @@
 local parsers = {
   'c', 'lua', 'vim', 'vimdoc', 'query',
-  'ruby', 'javascript', 'typescript', 'yaml', 'python',
+  'ruby', 'javascript', 'typescript', 'yaml', 'python', 'mermaid',
 }
 
 local filetypes = {
   'c', 'lua', 'vim', 'help', 'query',
-  'ruby', 'eruby', 'javascript', 'typescript', 'yaml', 'python',
+  'ruby', 'eruby', 'javascript', 'typescript', 'yaml', 'python', 'mermaid',
 }
 
 return {

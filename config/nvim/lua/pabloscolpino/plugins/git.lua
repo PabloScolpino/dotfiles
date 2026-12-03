@@ -17,4 +17,34 @@ return {
     }
   },
   { 'f-person/git-blame.nvim' },
+  {
+    'ThePrimeagen/git-worktree.nvim',
+    dependencies = { "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim" },
+    keys = {
+      {
+        "<leader>wt",
+        function() require("telescope").extensions.git_worktree.git_worktrees() end,
+        desc = "Switch git worktree",
+      },
+      {
+        "<leader>wn",
+        function() require("telescope").extensions.git_worktree.create_git_worktree() end,
+        desc = "Create git worktree",
+      },
+      {
+        "<leader>ws",
+        function()
+          local path = vim.fn.input("Worktree path: ")
+          if path ~= "" then
+            require("git-worktree").switch_worktree(path)
+          end
+        end,
+        desc = "Switch to worktree by path",
+      },
+    },
+    config = function()
+      require("git-worktree").setup()
+      require("telescope").load_extension("git_worktree")
+    end,
+  },
 }
