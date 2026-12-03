@@ -26,8 +26,11 @@ if [ -d "$HOME/.local/bin" ]; then
     export PATH="$HOME/.local/bin:$PATH"
 fi
 
-# Non-interactive shells (tmux panes, overmind, cron) never source .zshrc, so
-# `mise activate` never runs there. The shims keep tool resolution correct.
-if [ -d "$HOME/.local/share/mise/shims" ]; then
-    export PATH="$HOME/.local/share/mise/shims:$PATH"
+# Non-interactive zsh (`zsh -c`, zsh scripts) loads this through .zshenv but
+# never runs .zshrc, so `mise activate` doesn't run there. The shims keep tool
+# resolution correct.
+mise_shims="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims"
+if [ -d "$mise_shims" ]; then
+    export PATH="$mise_shims:$PATH"
 fi
+unset mise_shims
