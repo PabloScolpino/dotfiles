@@ -1,4 +1,5 @@
 CONFIG="${0:A:h}"
+export DOTFILES_PATH="${CONFIG:h}"
 
 . $CONFIG/env.sh
 . $CONFIG/path.sh
