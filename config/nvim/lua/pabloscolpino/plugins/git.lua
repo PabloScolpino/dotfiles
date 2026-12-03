@@ -34,9 +34,9 @@ return {
       {
         "<leader>ws",
         function()
-          local path = vim.fn.input("Worktree path: ")
+          local path = vim.fn.input("Worktree path: ", "", "dir")
           if path ~= "" then
-            require("git-worktree").switch_worktree(path)
+            require("git-worktree").switch_worktree(vim.fs.normalize(vim.fn.fnamemodify(path, ":p")))
           end
         end,
         desc = "Switch to worktree by path",
